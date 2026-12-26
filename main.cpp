@@ -1,11 +1,22 @@
+#include "game.h"
+#include "settings.h"
 #include <QApplication>
-#include <QPushButton>
+#include <QWidget>
+
+
+
+
 
 int main(int argc, char *argv[]) 
 {
     QApplication app(argc, argv);
-    QPushButton przycisk("Hej, dziala!");
-    przycisk.resize(300, 100);
-    przycisk.show();
+    GameWidget gameWidget;
+    gameWidget.setWindowTitle("PACMAN");
+    gameWidget.setFixedSize(SCREENWIDTH, SCREENHEIGHT);
+
+
+
+    
+    gameWidget.show();
     return app.exec();
 }
