@@ -1,5 +1,5 @@
-#include "settings.h"
 #pragma once
+#include "settings.h"
 #include <tuple>
 
 class Engine
