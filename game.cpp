@@ -22,40 +22,8 @@ void GameWidget::drawMap(QPainter& p)
     p.setRenderHint(QPainter::Antialiasing);
     drawWalls(p, Qt::blue, 16);
     drawWalls(p, Qt::black, 12);
-    for(int row = 0; row < (HUD_ROWS+ROWS); row++)
-    {
-        if (row < 2) continue;
-        std::string map_row = MAP[row-2];
-        for(int col = 0; col < COLUMNS; col++)
-        {
-            auto [x,y] = engine.calculatePosition(row, col);
-            char current_tile = map_row.at(col);
-            if (current_tile == '.')
-            {
-                p.setPen(Qt::NoPen);
-                p.setBrush(Qt::POINTSCOLOR)
-                p.drawEllipse(x + 10, y + 10, 4, 4);
-            }
-            else if(current_tile == ' ')
-            {
-                p.setPen(Qt::NoPen);
-                p.setBrush(Qt::NoBrush);
-                p.drawRect(x,y, TILE, TILE);
-            }
-            else if (current_tile == 'o')
-            {
-                p.setPen(Qt::NoPen);
-                p.setBrush(Qt::POINTSCOLOR);
-                p.drawEllipse(x + 4, y + 4, 16, 16);
-            }
-            else if (current_tile == '-')
-            {
-                p.setPen(Qt::yellow);
-                p.setBrush(Qt::NoBrush);
-                p.drawLine(x, y+(TILE/2), x+TILE, y+(TILE/2));
-            }
-        }
-    }
+    drawRest(p);
+    
 }
 
 void GameWidget::drawWalls(QPainter& p, QColor color, int width)
@@ -88,6 +56,45 @@ void GameWidget::drawWalls(QPainter& p, QColor color, int width)
             if (bottom && right && MAP[row-1][col+1] == '#')
             {
                 p.fillRect(midx, midy, TILE, TILE, color);
+            }
+        }
+    }
+}
+
+
+void GameWidget::drawRest(QPainter& p)
+{
+    for(int row = 0; row < (HUD_ROWS+ROWS); row++)
+    {
+        if (row < 2) continue;
+        std::string map_row = MAP[row-2];
+        for(int col = 0; col < COLUMNS; col++)
+        {
+            auto [x,y] = engine.calculatePosition(row, col);
+            char current_tile = map_row.at(col);
+            if (current_tile == '.')
+            {
+                p.setPen(Qt::NoPen);
+                p.setBrush(POINTSCOLOR);
+                p.drawEllipse(x + 10, y + 10, 4, 4);
+            }
+            else if(current_tile == ' ')
+            {
+                p.setPen(Qt::NoPen);
+                p.setBrush(Qt::NoBrush);
+                p.drawRect(x,y, TILE, TILE);
+            }
+            else if (current_tile == 'o')
+            {
+                p.setPen(Qt::NoPen);
+                p.setBrush(POINTSCOLOR);
+                p.drawEllipse(x + 4, y + 4, 16, 16);
+            }
+            else if (current_tile == '-')
+            {
+                p.setPen(Qt::yellow);
+                p.setBrush(Qt::NoBrush);
+                p.drawLine(x, y+(TILE/2), x+TILE, y+(TILE/2));
             }
         }
     }

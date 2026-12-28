@@ -1,4 +1,5 @@
 #pragma once
+#include <QColor>
 
 constexpr int TILE = 24;
 constexpr int COLUMNS = 28;
