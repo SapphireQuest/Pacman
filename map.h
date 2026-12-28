@@ -1,6 +1,7 @@
 #pragma once
 #include "settings.h"
 
+// Map generated with AI 
 const char* const MAP[ROWS] = {
     "############################",
     "#............##............#",

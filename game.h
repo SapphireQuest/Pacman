@@ -8,6 +8,7 @@ class GameWidget : public QWidget
 {
     private:
         void drawMap(QPainter& p);
+        void drawWalls(QPainter& p, QColor color, int width);
         Engine engine;
     protected:
         void paintEvent(QPaintEvent *event) override;
