@@ -16,4 +16,4 @@ INCLUDEPATH += .
 
 # Input
 SOURCES += main.cpp game.cpp engine.cpp
-HEADERS += game.h settings.h engine.h
+HEADERS += game.h settings.h engine.h map.h
