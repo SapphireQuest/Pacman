@@ -29,10 +29,9 @@ void GameWidget::drawMap(QPainter& p)
 void GameWidget::drawWalls(QPainter& p, QColor color, int width)
 {
     p.setPen(QPen(color, width, Qt::SolidLine, Qt::RoundCap));
-    for(int row = 0; row < (HUD_ROWS+ROWS); row++)
+    for(int row = HUD_ROWS; row < (ROWS+HUD_ROWS); row++)
     {
-        if (row < 2) continue;
-        std::string map_row = MAP[row-2];
+        std::string map_row = MAP[row-HUD_ROWS];
         for(int col = 0; col < COLUMNS; col++)
         {
             char current_tile = map_row.at(col);
@@ -48,12 +47,12 @@ void GameWidget::drawWalls(QPainter& p, QColor color, int width)
                 p.drawLine(midx, midy, midx + TILE, midy);
                 right = true;
             }
-            if (row - 1 < ROWS && MAP[row-1][col] == '#')
+            if (row - 1 < ROWS && MAP[row-HUD_ROWS+1][col] == '#')
             {
                 p.drawLine(midx, midy, midx, midy + TILE);
                 bottom = true;
             }
-            if (bottom && right && MAP[row-1][col+1] == '#')
+            if (bottom && right && MAP[row-HUD_ROWS+1][col+1] == '#')
             {
                 p.fillRect(midx, midy, TILE, TILE, color);
             }
@@ -64,10 +63,9 @@ void GameWidget::drawWalls(QPainter& p, QColor color, int width)
 
 void GameWidget::drawRest(QPainter& p)
 {
-    for(int row = 0; row < (HUD_ROWS+ROWS); row++)
+    for(int row = HUD_ROWS; row < (ROWS+HUD_ROWS); row++)
     {
-        if (row < 2) continue;
-        std::string map_row = MAP[row-2];
+        std::string map_row = MAP[row-HUD_ROWS];
         for(int col = 0; col < COLUMNS; col++)
         {
             auto [x,y] = engine.calculatePosition(row, col);
