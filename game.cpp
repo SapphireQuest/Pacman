@@ -1,6 +1,7 @@
 #include "game.h"
 #include "settings.h"
 #include "map.h"
+#include "player.h"
 #include <QWidget>
 #include <QPainter>
 
@@ -8,6 +9,7 @@ GameWidget::GameWidget()
 {
     this->setWindowTitle("PACMAN");
     this->setFixedSize(SCREENWIDTH, SCREENHEIGHT);
+    startTimer(16); 
 }
 
 void GameWidget::paintEvent(QPaintEvent*)
@@ -15,6 +17,7 @@ void GameWidget::paintEvent(QPaintEvent*)
     QPainter p(this);
     p.fillRect(this->rect(), Qt::black);
     drawMap(p);
+    drawPacman(p);
 }
 
 void GameWidget::drawMap(QPainter& p)
@@ -23,7 +26,6 @@ void GameWidget::drawMap(QPainter& p)
     drawWalls(p, Qt::blue, 16);
     drawWalls(p, Qt::black, 12);
     drawRest(p);
-    
 }
 
 void GameWidget::drawWalls(QPainter& p, QColor color, int width)
@@ -97,3 +99,21 @@ void GameWidget::drawRest(QPainter& p)
         }
     }
 }
+
+
+void GameWidget::drawPacman(QPainter& p)
+{
+    p.setBrush(Qt::yellow);
+    Player player = engine.getPlayer();
+    int x = player.getX();
+    int y = player.getY();
+    p.drawPie(x, y, TILE, TILE, 30 * 16, 300 * 16);
+}
+
+
+void GameWidget::timerEvent(QTimerEvent*)
+{
+    engine.step();
+    update();
+}
+

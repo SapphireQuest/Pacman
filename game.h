@@ -10,9 +10,11 @@ class GameWidget : public QWidget
         void drawMap(QPainter& p);
         void drawWalls(QPainter& p, QColor color, int width);
         void drawRest(QPainter& p);
+        void drawPacman(QPainter& p);
         Engine engine;
     protected:
         void paintEvent(QPaintEvent *event) override;
+        void timerEvent(QTimerEvent *event) override;
     public:
         GameWidget();
 };

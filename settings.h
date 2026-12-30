@@ -9,3 +9,6 @@ constexpr int SCREENWIDTH = COLUMNS*TILE;
 constexpr int SCREENHEIGHT = (ROWS+HUD_ROWS)*TILE;
 
 const QColor POINTSCOLOR(255, 184, 151);
+
+constexpr int INITPLAYERX = TILE*13;
+constexpr int INITPLAYERY = TILE*25;

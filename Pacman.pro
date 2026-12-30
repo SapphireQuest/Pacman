@@ -15,5 +15,5 @@ INCLUDEPATH += .
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 # Input
-SOURCES += main.cpp game.cpp engine.cpp
-HEADERS += game.h settings.h engine.h map.h
+SOURCES += main.cpp game.cpp engine.cpp player.cpp
+HEADERS += game.h settings.h engine.h map.h player.h
